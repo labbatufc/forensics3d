@@ -114,7 +114,9 @@ Nenhuma dessas 180 misturas teve MNI acima do número real. O script `avaliacao/
 
 ## Limites atuais
 
-- O MNI foi avaliado com um só crânio, que também serviu de referência. A variação entre indivíduos foi simulada e os landmarks não são anatômicos. O desempenho com crânios de pessoas diferentes e com fraturas reais ainda precisa ser medido e tende a ser inferior.
+- A tabela de MNI acima usa um só crânio com variação simulada. Com fragmentos de quatro crânios humanos de pessoas diferentes, o MNI foi correto em 85% a 98% das misturas com 60% ou mais dos fragmentos preservados. O teste ainda usa quebras virtuais e pontos transferidos por registro. Ver [avaliacao/OUTROS_CRANIOS.md](avaliacao/OUTROS_CRANIOS.md), que inclui primatas, cão e camundongo.
+- Nenhum crânio de criança foi avaliado.
+- O atlas com menos de cerca de 20 indivíduos tende a informar intervalos de confiança estreitos demais.
 - O MNI tende a subestimar o número de indivíduos quando poucos fragmentos são preservados. Conflitos falsos são raros nas simulações, mas podem elevá-lo.
 - O MNI não usa idade, tamanho, cor ou estado de preservação, e só trata do crânio.
 

@@ -6,7 +6,7 @@ import pytest
 
 from forensics3d import Forensics3DError, fracture, mixture, mni
 from forensics3d.cli import main
-from forensics3d.io import write_mesh
+from forensics3d.io import write_landmarks, write_mesh
 from test_forensics3d import rotation
 
 
@@ -84,3 +84,17 @@ def test_cli_mni(skull, tmp_path, capsys):
     r = json.loads(capsys.readouterr().out)
     assert r["mni"] == 2 and "sem arquivo de landmarks" in r["nao_posicionados"].values()
     assert r == json.loads((tmp_path / "r.json").read_text(encoding="utf-8"))
+
+
+def test_no_fragment_placed(skull, tmp_path, capsys):
+    mesh, lm = skull
+    ref = mni.Reference(mesh, lm)
+    placed, skipped, conflicts = mni.analyse(ref, [("x", mesh, {})])
+    assert placed == [] and len(skipped) == 1 and conflicts.shape == (0, 0)
+    write_mesh(mesh, tmp_path / "r.ply")
+    write_landmarks(list(lm.items()), tmp_path / "r.mrk.json")
+    (tmp_path / "f").mkdir()
+    write_mesh(mesh, tmp_path / "f" / "a.ply")
+    assert main(["mni", str(tmp_path / "r.ply"), str(tmp_path / "r.mrk.json"), str(tmp_path / "f")]) == 0
+    r = json.loads(capsys.readouterr().out)
+    assert r["mni"] == 1 and list(r["nao_posicionados"]) == ["a"]

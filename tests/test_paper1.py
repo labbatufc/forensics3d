@@ -157,3 +157,13 @@ def test_cli_paper1(tmp_path, capsys):
     assert set(r["estimados"]) == set(LABELS[8:])
     assert len(io.read_landmarks(tmp_path / "r.mrk.json")) == 12
     assert main(["evaluate", str(train), *pairs, "--repeats", "1", "--hidden", "0.4"]) == 0
+
+
+def test_atlas_without_pairs_is_not_mirrored():
+    rng = np.random.default_rng(4)
+    base = rng.normal(0, 40, (12, 3))
+    configs = base + rng.normal(0, 1, (12, 12, 3))
+    labels = [str(i) for i in range(12)]
+    atlas = reconstruct.build_atlas(configs, labels)
+    _, r, t = reconstruct.align(atlas.mean, base)
+    assert np.linalg.norm(atlas.mean @ r.T + t - base, axis=1).max() < 2

@@ -142,6 +142,8 @@ def conflict_matrix(ref: Reference, placed: list[Placed], min_overlap: float = 3
     """Conflito quando a sobreposição, já sem as margens, atinge min_overlap (cm²) e
     min_share da área do menor fragmento. A segunda condição descarta faixas
     estreitas entre fragmentos vizinhos, causadas por diferenças de forma."""
+    if not placed:
+        return np.zeros((0, 0), bool)
     core = np.array([p.core for p in placed], dtype=np.int64).reshape(len(placed), -1)
     shared = core @ core.T
     size = np.array([p.cover.sum() for p in placed])

@@ -51,9 +51,14 @@ def make_mixture(mesh, landmarks, individuals: int, pieces: int = 10, survival: 
                  landmark_noise: float = 1.0, min_cm3: float = 1.0, size_sd: float = 0.04, shape_sd: float = 3.0):
     """Devolve lista de (nome, malha, landmarks, indivíduo), em ordem e pose aleatórias."""
     rng = np.random.default_rng(seed)
+    bodies = (virtual_individual(mesh, landmarks, rng, size_sd, shape_sd) for _ in range(individuals))
+    return mix_bodies(bodies, rng, pieces, survival, landmark_noise, min_cm3)
+
+
+def mix_bodies(bodies, rng, pieces: int = 10, survival: float = 0.6, landmark_noise: float = 1.0, min_cm3: float = 1.0):
+    """Quebra e mistura crânios. bodies é uma sequência de (malha, landmarks), um item por indivíduo."""
     out = []
-    for person in range(individuals):
-        body, lm = virtual_individual(mesh, landmarks, rng, size_sd, shape_sd)
+    for person, (body, lm) in enumerate(bodies):
         parts = [f for f in fracture(body, pieces, int(rng.integers(2**31))) if signed_volume(f.mesh) >= min_cm3 * 1000]
         kept = [f for f in parts if rng.random() < survival] or [parts[int(rng.integers(len(parts)))]]
         for f in kept:

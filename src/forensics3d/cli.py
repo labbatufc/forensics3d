@@ -226,7 +226,8 @@ def _mni(a):
             if conflicts[i, j]:
                 pairs.append({"a": names[j], "b": names[i], "sobreposicao_cm2": mni.overlap_cm2(ref, p, placed[j])})
     report = {
-        "mni": result["mni"],
+        # Havendo fragmentos, existe ao menos um indivíduo, mesmo que nenhum tenha sido posicionado.
+        "mni": max(1, result["mni"]),
         "exato_para_os_conflitos": result["exato"],
         "limite_superior": result.get("limite_superior", 0),
         "evidencia": [names[i] for i in result["evidencia"]],

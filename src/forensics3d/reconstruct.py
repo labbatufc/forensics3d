@@ -100,7 +100,8 @@ def build_atlas(configs, labels, mirror=None, variance: float = 0.95, symmetric:
         raise Forensics3DError("O atlas exige indivíduos completos")
     mirror = np.arange(len(labels)) if mirror is None else np.asarray(mirror)
     originals = len(configs)
-    if symmetric:
+    # Sem pares bilaterais, o reflexo trocaria os lados do crânio e deformaria a média.
+    if symmetric and (mirror != np.arange(len(labels))).any():
         configs = np.concatenate([configs, configs[:, mirror] * [-1, 1, 1]])
     aligned, mean = procrustes(configs)
     x = (aligned - mean).reshape(len(aligned), -1)

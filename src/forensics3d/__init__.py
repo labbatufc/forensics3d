@@ -1,6 +1,6 @@
 """Ferramentas para fragmentos ósseos 3D. Coordenadas em mm, sistema LPS."""
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 
 class Forensics3DError(Exception):
