@@ -6,9 +6,11 @@ Uso em pesquisa. Os resultados não substituem exame pericial.
 
 ## Instalação
 
-Requer [uv](https://docs.astral.sh/uv/). Na pasta do projeto:
+Requer [uv](https://docs.astral.sh/uv/) e Git:
 
 ```
+git clone https://github.com/labbatufc/forensics3d
+cd forensics3d
 uv sync
 uv run pytest
 uv run forensics3d --help
@@ -54,7 +56,7 @@ uv run forensics3d mixture cranio_fechado.ply --individuals 3 --survival 0.6 -o 
 uv run forensics3d mni mistura/referencia.ply mistura/referencia.mrk.json mistura/fragmentos -o mni.json
 ```
 
-O limiar 300 é ilustrativo e deve ser definido para cada protocolo de aquisição. `treino/` contém um arquivo de landmarks por indivíduo, com os mesmos nomes em todos. `pares.csv` lista os landmarks bilaterais, um par por linha, sem cabeçalho: `zigio_d,zigio_e`.
+O limiar 300 é ilustrativo e deve ser definido para cada protocolo de aquisição. `treino/` contém um arquivo de landmarks por indivíduo, com os mesmos nomes em todos. `pares.csv` lista os landmarks bilaterais, um par por linha, sem cabeçalho: `zigio_d,zigio_e`. Sem `--pairs`, o atlas não usa a simetria do crânio.
 
 Para o `mni`, cada fragmento precisa de um arquivo de landmarks com o mesmo nome da malha (`frag1.ply` e `frag1.mrk.json`), e os nomes dos landmarks devem existir na referência. São necessários ao menos três por fragmento, bem distribuídos.
 
@@ -111,6 +113,8 @@ Testes de sensibilidade, com 10 misturas por condição. As três porcentagens c
 | 30 landmarks em vez de 80 | 100%, 90%, 40% | 100%, 30%, 0% | 681 de 1.329 (51%) |
 
 Nenhuma dessas 180 misturas teve MNI acima do número real. O script `avaliacao/avaliar_mni.py` repete as medições.
+
+**Outros crânios.** Medidas e quebra virtual foram testadas em nove crânios: quatro humanos adultos (entre eles uma mulher de 59 anos e um homem de 72), gorila, chimpanzé, orangotango, babuíno e cão. A reconstrução de landmarks foi avaliada também em gorilas, chimpanzés, orangotangos e camundongos. Tabelas, fontes e restrições estão em [avaliacao/OUTROS_CRANIOS.md](avaliacao/OUTROS_CRANIOS.md).
 
 ## Limites atuais
 

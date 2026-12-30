@@ -249,7 +249,7 @@ def _mni(a):
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="forensics3d", description="Fragmentos ósseos 3D: segmentação, medidas e registro. Unidades em mm, coordenadas LPS.")
+    p = argparse.ArgumentParser(prog="forensics3d", description="Fragmentos ósseos 3D: segmentação, medidas, registro, quebra virtual, landmarks e MNI. Unidades em mm, coordenadas LPS.")
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="command", required=True, metavar="comando")
 

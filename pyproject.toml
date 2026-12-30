@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "forensics3d"
 version = "0.2.1"
-description = "Medidas, segmentação e registro de fragmentos ósseos 3D por linha de comando"
+description = "Fragmentos ósseos 3D por linha de comando: segmentação, medidas, registro, quebra virtual, landmarks e MNI"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
